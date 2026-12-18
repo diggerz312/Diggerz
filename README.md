@@ -1,6 +1,6 @@
 # Diggerz
 
-This workspace now includes a deployable Vite + React app based on the existing `DIGGERZ_Unified_v5 (2).jsx` component.
+This workspace includes a deployable Vite + React app.
 
 ## Run locally
 
@@ -23,9 +23,11 @@ This workspace now includes a deployable Vite + React app based on the existing 
 
 ## Notes
 
-- The app entrypoint is `src/App.jsx`.
+- The app entrypoint is `src/App.jsx`, with the main application in `src/app/MainApp.jsx`.
 - Vite config is in `vite.config.js`.
-- Old built assets and `asset-manifest.json` have been removed, and the new root `index.html` now loads the Vite app.
+- Historical app variants and unused legacy assets are in `archive/`.
+- Tooling configuration and Firebase deployment files remain at the repository root.
+- The root `index.html` loads the Vite app.
 
 ## Realtime Survey Database
 

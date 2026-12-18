@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } from "react";
 import { Shield, Eye, Gem, Crown, ChevronRight, ChevronLeft, Lock, Terminal, Database, Hexagon, Fingerprint, Scan, Activity, Zap, User, Users, ArrowRight, RotateCcw, Brain, Heart, Feather, Palette, Sparkles, Globe, Cpu, Layers, Aperture, Target, Compass, Anchor, Flame, Sun, Moon, Box, Play, Pause, Volume2, Radio, Star, MessageCircle, Send, ThumbsUp, Plus, Bell, X, Search, Pin } from "lucide-react";
 import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ResponsiveContainer } from "recharts";
-import { realtimeDbReady, saveSurveyResponse, subscribeSurveyResults } from "./src/lib/firebaseSurvey";
+import { realtimeDbReady, saveSurveyResponse, subscribeSurveyResults } from "../lib/firebaseSurvey";
 
 // ═══ SUBSTRATE OS v5 UNIFIED ═══
 const P={black:"#101820",gray:"#888B8D",ruby:"#C8102E",sable:"#A39382",ghost:"#F2F2F2",bgCard:"#182230",bgHov:"#1c2838",bgIn:"#0e1620",border:"#243040",borderAct:"#344860",textDim:"#4a5868",textGhost:"#2a3644",emerald:"#2dd4a0",violet:"#8b5cf6",amber:"#d4a02d",cyan:"#22d3ee",mono:"'IBM Plex Mono',monospace"};
@@ -352,7 +352,7 @@ function TestEng(){const{setView,setResult,setULv,setUArch,setNotifs}=useContext
     else{setPhase("calc");setTimeout(()=>{const sc={SI:0,PT:0,GV:0,CE:0},cn={SI:0,PT:0,GV:0,CE:0};allQ.forEach((q,i)=>{const v=((na[`${Math.floor(i/20)}-${i%20}`]||3)-1)/4;Object.entries(q.a).forEach(([ax,w])=>{if(w>0)sc[ax]+=v*Math.abs(w);else sc[ax]+=(1-v)*Math.abs(w);cn[ax]+=Math.abs(w);});});const nm={};Object.keys(sc).forEach(k=>nm[k]=cn[k]>0?(sc[k]/cn[k])*100:50);const key=(nm.SI>50?"I":"S")+(nm.PT>50?"T":"P")+(nm.GV>50?"V":"G")+(nm.CE>50?"E":"C");
       saveSurveyResponse({archKey:key,scores:nm,answers:na,submittedAt:new Date().toISOString()})
         .then(()=>setNotifs(ns=>[{id:Date.now(),text:"Réponse sync en temps réel",time:0,read:false},...ns].slice(0,12)))
-        .catch(()=>{});
+        .catch((error)=>setNotifs(ns=>[{id:Date.now(),text:`Échec de synchronisation : ${error.message}`,time:0,read:false},...ns].slice(0,12)));
       setResult({archKey:key,scores:nm});setULv(2);setUArch(key);setView("results");},2200);}};
   if(phase==="calc")return <div style={{minHeight:"100vh",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}><Hexagon size={20} color={P.ruby} style={{marginBottom:12,animation:"pulse 1.5s infinite"}}/><div style={{fontFamily:P.mono,fontSize:9,color:P.textDim,letterSpacing:"3px"}}>{nx()} COMPUTING {nx()}</div></div>;
   if(phase==="intro")return <div className="fu" style={{minHeight:"100vh",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",padding:"80px 16px"}}><div style={{textAlign:"center",maxWidth:480}}><Scan size={22} color={P.ruby} style={{marginBottom:14}}/><div style={{fontFamily:P.mono,fontSize:9,color:P.textDim,letterSpacing:"3px",marginBottom:8}}>80 SÉQUENCES — 4 TERMINAUX</div><h2 style={{fontFamily:P.mono,fontSize:18,fontWeight:300,color:P.ghost,margin:"0 0 8px"}}>Test Neuro-Design</h2><p style={{fontFamily:P.mono,fontSize:10,color:P.gray,marginBottom:16}}>Likert 1-5 × 4 axes → 1 archétype parmi 16 avec profil complet.</p><button onClick={()=>setPhase("q")} style={{background:P.ruby,color:P.ghost,border:"none",padding:"11px 32px",cursor:"pointer",fontFamily:P.mono,fontSize:10,letterSpacing:"3px",fontWeight:600}}>LANCER →</button></div></div>;
